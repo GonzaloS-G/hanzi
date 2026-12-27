@@ -53,7 +53,7 @@ body.nopy .py,body.nopy .story-py,body.nopy rt{display:none!important}rt{font-si
 .ref{padding:11px 0;border-bottom:1px solid #1d2740}.ref>b.zh{font-size:24px}.refbtns{display:flex;gap:7px;align-items:center;margin-top:6px;flex-wrap:wrap}.refbtns .btn{font-size:13px;padding:6px 10px}
 #dcIn{width:100%;margin-bottom:6px}
 .chipsel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chipsel button{padding:8px 12px;border-radius:11px;border:1px solid var(--line);background:none;color:var(--text)}
-.chipsel button.on{background:var(--accent);color:#162039}.chipsel button.good{border-color:var(--green);background:#17473a}.chipsel button.bad{border-color:var(--red);background:#4a222c}
+.vzr{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.vzs{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 8px;border-radius:12px;border:2px solid;background:none}.vzs .pin{font-size:12px;color:inherit}.vzs .zh{font-size:23px;color:var(--text)}.vzs i{font-size:11px;font-style:normal}.vzt{border-top:1px solid var(--line);padding:4px 0 10px}.vzt p{margin:6px 0}.chipsel button.on{background:var(--accent);color:#162039}.chipsel button.good{border-color:var(--green);background:#17473a}.chipsel button.bad{border-color:var(--red);background:#4a222c}
 .exs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.ex{display:flex;flex-direction:column;align-items:center;min-width:76px;max-width:150px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text)}.ex b{font-size:24px}
 #panel-exam.mk-on>*:not(#mkRun){display:none!important}
 .mkbar{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:8px 0;font-size:18px}
@@ -2306,7 +2306,7 @@ SOFTWARE.
 <script>
 (() => {
 'use strict';
-const APP_VERSION = '1.25.2';
+const APP_VERSION = '1.26.0';
 const DATA_VERSION = 'hsk30-2025-local-r3';
 const PROGRESS_KEY = 'hsk30.study.progress.v1';
 const DATA_KEY = 'hsk30.study.dataset.v1';
@@ -6438,7 +6438,7 @@ const nextBox=document.createElement('div');sesCard.after(nextBox);
 const rd=$('rdNext').closest('.card');
 const writing=$('panel-writing'),extra=[...writing.children].filter(e=>e.classList.contains('card')).slice(0,2);writing.append(...extra);
 const MENU=[['词','Palabras','Significado y pinyin','practice','','Estudiar'],['字','Reconocer caracteres','Leer hanzi sueltos','recognition','','Estudiar'],['写','Escribir','Caracteres, trazos y radicales','writing','','Estudiar'],['卡','Tarjetas de repaso','Lo que te toca hoy','daily','srs','Estudiar'],['句','Frases y lecturas cortas','Traducir y completar','context','','Estudiar'],['四','Vocabulario HSK 4','990 palabras en tandas de 30','ref','h4','Estudiar'],['家','Mi negocio: muebles','Telas, medidas, pagos, fábricas','ref','mueble','Estudiar'],['法','Gramática','Explicación y ejercicios','grammar','','Estudiar'],
-['听','Oído y tonos','Tonos, dictado y diálogos','daily','ear','Escuchar y hablar'],['选','¿Qué contestás?','Conversaciones donde elegís vos','ref','choice','Escuchar y hablar'],['快','Respuesta rápida','Cinco segundos para contestar','ref','quick','Escuchar y hablar'],['调','Dibujo de tus tonos','Tu voz al lado del modelo','ref','tone','Escuchar y hablar'],['说','Producir','Escribir y hablar','produce','','Escuchar y hablar'],['数','Números y horas','Precios, fechas, teléfonos','ref','num','Escuchar y hablar'],
+['听','Oído y tonos','Tonos, dictado y diálogos','daily','ear','Escuchar y hablar'],['选','¿Qué contestás?','Conversaciones donde elegís vos','ref','choice','Escuchar y hablar'],['读','Pronunciación','Hablá y mirá qué se entendió','ref','speak','Escuchar y hablar'],['快','Respuesta rápida','Cinco segundos para contestar','ref','quick','Escuchar y hablar'],['调','Dibujo de tus tonos','Tu voz al lado del modelo','ref','tone','Escuchar y hablar'],['说','Producir','Escribir y hablar','produce','','Escuchar y hablar'],['数','Números y horas','Precios, fechas, teléfonos','ref','num','Escuchar y hablar'],
 ['街','Chino de la calle','Chats, carteles, menús, avisos','ref','calle','Leer'],['文','Mi texto','Pegá cualquier texto y leelo','ref','mine','Leer'],
 ['查','Diccionario','Buscar en hanzi, pinyin, español o inglés','ref','dict','Consulta'],['量','Clasificadores','个, 本, 张… tabla y práctica','ref','mw','Consulta'],['音','Pinyin y tonos','Sonidos y cambios de tono','ref','pron','Consulta'],['族','Familias de caracteres','青 → 清 请 情 晴 睛','ref','fam','Consulta'],['成','Frases hechas','成语 con sus cuentos','ref','cy','Consulta']];
 {const G=[...new Set(MENU.map(m=>m[5]))],op=get('hsk30.ui.menu',['Estudiar']);$('pmenu').innerHTML=G.map(g=>`<details class="mgrp" data-g="${g}"${op.includes(g)?' open':''}><summary>${g}</summary>${MENU.map((m,i)=>m[5]===g?`<button class="row" data-m="${i}"><span class="ic">${m[0]}</span><span><strong>${m[1]}</strong><span class="d">${m[2]}</span></span></button>`:'').join('')}</details>`).join('');
@@ -6766,21 +6766,40 @@ function track(x,sr){if(sr>12000){const k=Math.floor(sr/8000),n=Math.floor(x.len
  // suavizado por mediana y descarte de tramos muy cortos
  const s=o.map((a,i)=>{if(a===null)return null;const w=o.slice(Math.max(0,i-2),i+3).filter(b=>b!==null).sort((p,q)=>p-q);return w[w.length>>1]});
  for(let i=0;i<s.length;){if(s[i]===null){i++;continue}let j=i;while(j<s.length&&s[j]!==null)j++;if(j-i<4)for(let k=i;k<j;k++)s[k]=null;i=j}
- return {v:s,e:F.map(f=>f[1]),mx}}
-function segs(tr,n){const idx=tr.v.map((a,i)=>a===null?-1:i).filter(i=>i>=0);if(idx.length<8*n)return null;const a=idx[0],b=idx[idx.length-1]+1;if(n===1)return [[a,b]];
- const cuts=[a];for(let k=1;k<n;k++){const c=a+(b-a)*k/n,h=(b-a)/n*.38;let best=Math.round(c),bv=Infinity;for(let i=Math.round(c-h);i<=c+h;i++){const e=(tr.v[i]===null?-.4*tr.mx:0)+(tr.e[i-1]+2*tr.e[i]+tr.e[i+1])/4+Math.abs(i-c)/h*tr.mx*.12;if(e<bv){bv=e;best=i}}cuts.push(best)}cuts.push(b);return cuts.slice(0,-1).map((c,i)=>[c,cuts[i+1]])}
+ return {v:s,e:F.map(f=>f[1]),f:flux(x,sr,hop,W,F.length),mx}}
+function flux(x,sr,hop,W,n){const B=[300,500,750,1050,1400,1800,2300,2900,3500].filter(f=>f<sr*.47),co=B.map(f=>2*Math.cos(2*Math.PI*f/sr)),E=[];for(let k=0;k<n;k++){const o=co.map(c=>{let p=0,q=0;for(let i=0;i<W;i++){const s=x[k*hop+i]*(.5-.5*Math.cos(2*Math.PI*i/W))+c*p-q;q=p;p=s}return Math.log(1e-5+(p*p+q*q-c*p*q)/W)}),m=o.reduce((a,b)=>a+b)/o.length;E.push(o.map(a=>a-m))}
+ const r=E.map((_,k)=>{const a=E[Math.max(0,k-3)],b=E[Math.min(n-1,k+3)];let d=0;for(let i=0;i<a.length;i++)d+=(a[i]-b[i])**2;return Math.sqrt(d/a.length)}),s=[...r].sort((a,b)=>a-b),m=s[Math.floor(n*.95)]||1;return r.map(a=>Math.min(1,a/m))}
+// parte la voz en sílabas buscando los cortes que mejor explican los tonos esperados, los silencios y los cambios de sonido
 const tmpl=(t,u)=>{const p=T[t],f=u*(p.length-1),i=Math.min(p.length-2,Math.floor(f));return p[i]+(p[i+1]-p[i])*(f-i)};
-// tono que mejor explica cada sílaba, con el registro de la persona calculado sobre toda la palabra
-function judge(tr,tones){const S=segs(tr,tones.length);if(!S)return null;const all=tr.v.filter(a=>a!==null).sort((p,q)=>p-q),lo=all[Math.floor(all.length*.05)],hi=all[Math.floor(all.length*.95)],span=Math.max(5,hi-lo),real=Math.min(1,Math.max(0,(hi-lo-2)/4));
- return S.map(([a,b],k)=>{let y=[];for(let i=a;i<b;i++)if(tr.v[i]!==null)y.push(tr.v[i]);const cut=Math.floor(y.length*.12);y=y.slice(cut,y.length-Math.floor(y.length*.06));if(y.length<4)return {seg:[a,b],best:0};
-  const n=y.length,mean=y.reduce((p,q)=>p+q)/n,third=Math.max(1,Math.floor(n/3)),av=z=>z.reduce((p,q)=>p+q)/z.length,st=av(y.slice(0,third)),en=av(y.slice(-third)),mi=Math.min(...y),im=y.indexOf(mi)/n,ch=en-st,lev=(mean-lo)/span;
-  const c={};for(const t of [1,2,3,4]){const g=y.map((_,i)=>tmpl(shape(t,k===tones.length-1),i/(n-1))),gm=av(g);let e=0;for(let i=0;i<n;i++){const d=(y[i]-mean)-(g[i]-gm)*2.1;e+=d*d}c[t]=Math.sqrt(e/n)+Math.abs((gm-1)/4-lev)*(tones.length>1?2.2*real:.3)+(real>.6?Math.abs((g[0]-1)/4-(st-lo)/span)*1.2:0)}
-  if(Math.abs(ch)<1.2&&Math.max(...y)-mi<2.2){c[1]-=1}if(ch>2.2&&im<.35)c[2]-=.8;if(ch<-2.8&&im>.6)c[4]-=.8;if(im>.25&&im<.85&&en-mi>.8&&st-mi>.6)c[3]-=1.4;
-  const r=Object.entries(c).sort((p,q)=>p[1]-q[1]);return {seg:[a,b],best:+r[0][0],second:+r[1][0],margin:r[1][1]-r[0][1],ch}})}
+const KS=['1','2','3','4'];
+function fitCost(P,a,b,key,M,S,D){const q0=a+Math.floor((b-a)*.15),n=b-q0;let c=0,s=0,s2=0;for(let i=q0;i<b;i++){const v=P.v[i];if(v===null)continue;const g=M+D*i+S*(tmpl(key,(i-q0)/Math.max(1,n-1))-3),d=v-g;c++;s+=d;s2+=d*d}
+ if(c<3)return null;const m=s/c;return {c,sh:Math.sqrt(Math.max(0,s2/c-m*m)),off:m}}
+const costOf=(f,len)=>f?f.sh+.45*Math.abs(f.off):3.2;
+function cutsFor(P,keys,a,b,M,S,D){const n=keys.length,N=b-a,avg=N/n,step=N>220?2:1,G=Math.floor(N/step)+1,inf=1e9;let prev=new Float64Array(G).fill(inf);prev[0]=0;const back=[];
+ const lmin=Math.max(5,avg*.35),lmax=avg*2.1;
+ for(let k=0;k<n;k++){const cur=new Float64Array(G).fill(inf),bk=new Int32Array(G);const w=keys[k]==='5'?.65:1;
+  for(let e=1;e<G;e++){if(k===n-1&&e!==G-1)continue;for(let s=Math.max(0,e-Math.floor(lmax/step));s<=e-Math.ceil(lmin/step);s++){if(prev[s]>=inf)continue;const A=a+s*step,B=k===n-1?b:a+e*step,len=B-A,r=Math.log(len/(avg*w));const c=prev[s]+costOf(fitCost(P,A,B,keys[k],M,S,D))*.8+1.5*r*r-(k<n-1?1.6*P.cut[B]:0);if(c<cur[e]){cur[e]=c;bk[e]=s}}}
+  back.push(bk);prev=cur}
+ if(prev[G-1]>=inf)return null;const o=[];let e=G-1;for(let k=n-1;k>=0;k--){const s=back[k][e];o.unshift([a+s*step,k===n-1?b:a+e*step]);e=s}return o}
+function judge(tr,tones){const n=tones.length,idx=tr.v.map((x,i)=>x===null?-1:i).filter(i=>i>=0);if(idx.length<6*n)return null;const a=idx[0],b=idx[idx.length-1]+1,keys=tones.map((t,k)=>String(shape(t,k===n-1)));
+ // señal de corte: silencio, caída de energía y cambio de timbre
+ const L=tr.v.length,cut=new Float32Array(L+1);for(let i=1;i<L;i++){let mx=0;for(let j=Math.max(0,i-14);j<Math.min(L,i+15);j++)if(tr.e[j]>mx)mx=tr.e[j];cut[i]=.55*(1-tr.e[i]/(mx||1))+(tr.v[i]===null||tr.v[i-1]===null?.35:0)+.5*(tr.f?tr.f[i]:0)}
+ const P={v:tr.v,cut},all=idx.map(i=>tr.v[i]).sort((p,q)=>p-q),q=p=>all[Math.floor((all.length-1)*p)];
+ const lv=keys.map(k=>[0,.25,.5,.75,1].map(u=>tmpl(k,u))).flat().sort((p,q)=>p-q),l0=lv[Math.floor(lv.length*.08)],l1=lv[Math.floor((lv.length-1)*.92)];
+ let S=Math.min(3.2,Math.max(1.2,(q(.93)-q(.07))/Math.max(1.6,l1-l0))),M=q(.5)-S*(lv[lv.length>>1]-3),D=0,sg=null;
+ for(let it=0;it<3;it++){sg=cutsFor(P,keys,a,b,M,S,D);if(!sg)return null;
+  const X=[],Y=[],I=[];sg.forEach(([p,e],k)=>{const q0=p+Math.floor((e-p)*.15);for(let i=q0;i<e;i++)if(tr.v[i]!==null){X.push(tmpl(keys[k],(i-q0)/Math.max(1,e-q0-1))-3);Y.push(tr.v[i]);I.push(i)}});
+  const av=z=>z.reduce((p,c)=>p+c,0)/z.length,mx=av(X),my=av(Y);let xy=0,xx=.4*X.length;X.forEach((x,i)=>{xy+=(x-mx)*(Y[i]-my);xx+=(x-mx)**2});S=n>1?Math.min(3.4,Math.max(1.3,(xy+.4*X.length*2)/xx)):Math.min(3,Math.max(1.3,S));
+  const rs=Y.map((y,i)=>y-S*X[i]);const ordered=[...rs].sort((p,c)=>p-c);M=ordered[ordered.length>>1];
+  if(n>=4){const mi=av(I),mr=av(rs);let u=0,w=0;I.forEach((x,i)=>{u+=(x-mi)*(rs[i]-mr);w+=(x-mi)**2});D=Math.max(-.025,Math.min(.008,u/w));M=mr-D*mi}}
+ return sg.map(([p,e],k)=>{const c={};const last=k===n-1;for(const t of [1,2,3,4]){const fs=(t===3?(last?['3','3h']:['3h']):[String(t)]).map(z=>fitCost(P,p,e,z,M,S,D));if(!fs[0])return {seg:[p,e],best:0,v:'nada'};c[t]=Math.min(...fs.map(f=>f.sh+(n>1?.45:.05)*Math.abs(f.off)))}
+  const r=Object.entries(c).sort((x,y)=>x[1]-y[1]),t=tones[k],best=+r[0][0],gap=t===5?0:c[t]-r[0][1];
+  return {seg:[p,e],best,second:+r[1][0],margin:r[1][1]-r[0][1],gap,v:t===5?'neutro':gap<TH[0]?'ok':gap<TH[1]?'casi':'mal'}})}
+const TH=[.35,.9];
 // tonos dichos: aplica los cambios de tono al hablar
 const shape=(t,last)=>t===3&&!last?'3h':t;
 function sandhi(t){t=[...t];for(let i=0;i<t.length-1;i++)if(t[i]===3&&t[i+1]===3)t[i]=2;return t}
-return{track,judge,segs,tmpl,sandhi,shape,T}})();
+return{track,judge,tmpl,sandhi,shape,T}})();
 (()=>{'use strict';
 const H=window.HZ;if(!H)return;const D=H.D,$=id=>document.getElementById(id),esc=H.esc,box=$('refBody'),PK='hsk30.study.packs.v1';H.refs=H.refs||{};
 const zhj=t=>t.map(x=>x[0]).join(''),mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -6831,7 +6850,7 @@ function tnPaint(){const c=$('tnC');if(!c)return;const r=window.devicePixelRatio
 async function tnRun(blob){const m=t=>{tn.msg=t;const e=$('tnMsg');if(e)e.innerHTML=t};m('Analizando…');let ab;try{const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();ab=await ac.decodeAudioData(await blob.arrayBuffer());ac.close?.()}catch(e){m('No pude leer ese audio.');return}
  if(ab.duration>15){m('Ese audio dura mucho. Tiene que ser solo la palabra, de uno a cuatro segundos.');return}
  const w=TW[tn.g][1][tn.i],sp=TONE.sandhi(w[2]),tr=TONE.track(ab.getChannelData(0).slice(),ab.sampleRate),j=TONE.judge(tr,sp);if(!j){tn.tr=tn.j=null;m('No escuché una voz clara. Acercate al micrófono y probá de nuevo.');tnPaint();return}
- tn.tr=tr;tn.j=j;const out=sp.map((t,k)=>{const c=w[0][k],b=j[k];if(t===5)return `<span class="zh">${c}</span>: neutro, no lo evalúo`;if(!b.best)return `<span class="zh">${c}</span>: no se escucha clara`;if(b.best===t)return `<span class="zh">${c}</span>: ✓ parece ${NAME[t]}`;if(b.second===t&&b.margin<.7)return `<span class="zh">${c}</span>: ≈ cerca de ${NAME[t]}`;return `<span class="zh">${c}</span>: tu línea parece ${NAME[b.best]}; el modelo es ${NAME[t]}`});
+ tn.tr=tr;tn.j=j;const out=sp.map((t,k)=>{const c=w[0][k],b=j[k];if(t===5)return `<span class="zh">${c}</span>: neutro, no lo evalúo`;if(!b.best)return `<span class="zh">${c}</span>: no se escucha clara`;if(b.v==='ok')return `<span class="zh">${c}</span>: ✓ parece ${NAME[t]}`;if(b.v==='casi')return `<span class="zh">${c}</span>: ≈ cerca de ${NAME[t]}`;return `<span class="zh">${c}</span>: tu línea parece ${NAME[b.best]}; el modelo es ${NAME[t]}`});
  m(out.join('<br>'));tnPaint()}
 async function tnRec(){const R=H.RX;if(R.on()){R.stop();return}$('tnHelp').innerHTML='';window.speechSynthesis?.cancel();try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('api');await R.start(b=>{const t=$('tnRec');if(t)t.textContent='🎙 Grabarme';if($('tnC'))tnRun(b)},()=>{});$('tnRec').textContent='■ Terminar';$('tnMsg').textContent='Decí la palabra y tocá «Terminar».'}catch(e){window.hzMicHelp($('tnHelp'),e,tnRec)}}
 box.addEventListener('change',e=>{if(e.target.id==='tnFile'&&e.target.files[0]){const f=e.target.files[0];e.target.value='';tnRun(f)}if(e.target.dataset.qkt!==undefined)H.put('hsk30.ui.quicktext',e.target.checked)});
@@ -6853,6 +6872,109 @@ box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
  if(x.tna==='rec')tnRec()});
 document.addEventListener('click',e=>{if(e.target.closest('#tabs,.back[type=button]:not([data-qka]):not([data-cha])')&&(qk||H.RX.on())){qk=null;qstop();if($('tnC'))H.RX.stop()}},true);
 H.refs.choice=()=>{chHome()};H.refs.quick=()=>qkHome();H.refs.tone=()=>{tn={g:0,i:0,tr:null,j:null,msg:''};tnDraw()};
+})();
+</script>
+<script>/* ---------- pronunciación: hablar, ver qué se entendió y corregir sílaba por sílaba ---------- */
+const VOZ=(()=>{
+const MK={ā:'a1',á:'a2',ǎ:'a3',à:'a4',ē:'e1',é:'e2',ě:'e3',è:'e4',ī:'i1',í:'i2',ǐ:'i3',ì:'i4',ō:'o1',ó:'o2',ǒ:'o3',ò:'o4',ū:'u1',ú:'u2',ǔ:'u3',ù:'u4',ǖ:'ü1',ǘ:'ü2',ǚ:'ü3',ǜ:'ü4'};
+const bare=s=>{let b='',t=5;for(const c of s.normalize('NFC').toLowerCase()){if(MK[c]){b+=MK[c][0];t=+MK[c][1]}else b+=c}return [b,t]};
+const SY=/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(iang|iong|uang|ueng|iao|ian|ing|uai|uan|ang|eng|ong|üan|üe|ün|ai|ei|ao|ou|an|en|er|ia|ie|iu|in|ua|uo|ui|un|ue|a|o|e|i|u|ü)r?$/;
+const OK=b=>b==='r'||(SY.test(b)&&!/^[iuü]/.test(b));
+const isH=c=>/[\u3400-\u9fff]/.test(c);
+// pinyin de una palabra → una sílaba por carácter; la 儿 pegada va con la sílaba anterior
+function split(w,p){const cs=[...w].filter(isH),raw=p.normalize('NFC').toLowerCase().replace(/[^a-zāáǎàēéěèīíǐìōóǒòūúǔùüǖǘǚǜ'’\s]/g,''),t=raw.replace(/['’\s]/g,'');const stops=new Set();{let k=0;for(const c of raw){if(/['’\s]/.test(c))stops.add(k);else k++}}
+ const go=(i,k)=>{if(i===cs.length)return k===t.length?[]:null;if(cs[i]==='儿'&&i&&t[k]==='r'&&t[k+1]!=='e'){const x=go(i+1,k+1);if(x)return ['r',...x]}for(let L=Math.min(6,t.length-k);L>0;L--){const s=t.slice(k,k+L);if([...stops].some(q=>q>k&&q<k+L))continue;const [b]=bare(s);if(b==='r'||!OK(b)||/[^e]r$/.test(b)||((s.match(/[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/g)||[]).length>1))continue;const x=go(i+1,k+L);if(x)return [s,...x]}return null};
+ const r=go(0,0);if(!r)return null;const o=[];r.forEach((s,i)=>{if(s==='r')o[o.length-1].c+='儿';else{const [b,tn]=bare(s);o.push({c:cs[i],p:s,b,t:tn})}});return o}
+const target=toks=>{const o=[];toks.forEach((a,wi)=>{if(!a[1]||!/[\u3400-\u9fff]/.test(a[0]))return;const s=split(a[0],a[1]);if(!s){o.bad=a[0];return}s.forEach(x=>o.push({...x,w:wi}))});return o};
+// números en cifras → hanzi, porque el reconocedor suele escribirlos así
+const DG='零一二三四五六七八九';
+const small=n=>{let s='',z=false;for(const [u,v] of [['千',1000],['百',100],['十',10],['',1]]){const d=Math.floor(n/v)%10;if(d){if(z&&s)s+='零';s+=(v===10&&d===1&&!s?'':DG[d])+u;z=false}else z=true}return s||'零'};
+const num=n=>n>=1e4?small(Math.floor(n/1e4))+'万'+(n%1e4?(n%1e4<1000?'零':'')+small(n%1e4):''):small(n);
+const digits=(t,each)=>t.replace(/(\d{1,2}):(\d{2})/g,(_,h,m)=>num(+h)+'点'+(+m?num(+m)+'分':'')).replace(/(\d+)\s*%/g,(_,n)=>'百分之'+num(+n)).replace(/[¥￥]\s*(\d+)/g,(_,n)=>num(+n)+'块').replace(/\d+/g,n=>each||n.length>8?[...n].map(d=>DG[d]).join(''):num(+n));
+function heard(text){const t=[...digits(text)].filter(isH).join('');return t?CD.chars(t).map((p,i)=>{const [b,tn]=bare(p||'');return{c:[...t][i],p:p||'',b,t:tn}}).filter(x=>x.c!=='儿'||x.b==='er'):[]}
+const nb=b=>b.length>2&&b!=='er'&&b.endsWith('r')?b.slice(0,-1):b;
+const parts=b=>{b=nb(b);const m=b.match(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(.*)$/);let i=m[1]||'',f=m[2];if(/^[jqxy]$/.test(i)&&/^u/.test(f))f='ü'+f.slice(1);return [i,f]};
+const NEAR=['zh z','ch c','sh s','j zh','q ch','x sh','j q','zh ch','z c','b p','d t','g k','l r','n l','h f','j z','q c','x s','r sh','h k'].map(s=>s.split(' '));
+const near=(a,b)=>a===b||NEAR.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+const same=(a,h)=>[...h.c].some(c=>a.c.includes(c)&&c!=='儿')||(a.c==='两'&&h.c==='二')||(a.c==='二'&&h.c==='两');
+function rel(a,h,next){if(same(a,h))return 0;if(nb(a.b)===nb(h.b)){if(a.t===h.t||a.t===5||h.t===5||/[一不]/.test(a.c)||(a.t===3&&h.t===2&&next&&next.t===3)||(a.t===2&&h.t===3))return a.t===2&&h.t===3&&!(next&&next.t===3)?.4:0;return .4}
+ const [i1,f1]=parts(a.b),[i2,f2]=parts(h.b);if((i1===i2)||(near(i1,i2)&&f1===f2))return i1===i2&&f1[0]!==f2[0]&&f1.slice(-1)!==f2.slice(-1)?.85:.65;return 1}
+function align(T,Hh){const n=T.length,m=Hh.length,c=[...Array(n+1)].map((_,i)=>[...Array(m+1)].map((_,j)=>i&&j?0:i||j));const R=(i,j)=>rel(T[i],Hh[j],T[i+1]);
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)c[i][j]=Math.min(c[i-1][j-1]+R(i-1,j-1)*1.2,c[i-1][j]+1,c[i][j-1]+.7);
+ const o=Array(n).fill(null),ex=[];let i=n,j=m;while(i||j){if(i&&j&&Math.abs(c[i][j]-c[i-1][j-1]-R(i-1,j-1)*1.2)<1e-9){i--;j--;const r=R(i,j);o[i]={h:r>=1?null:Hh[j],r,x:Hh[j]}}else if(i&&Math.abs(c[i][j]-c[i-1][j]-1)<1e-9){i--;o[i]={h:null,r:1}}else{j--;ex.push(Hh[j])}}
+ const pts=o.reduce((s,a)=>s+(a.r===0?1:a.r<=.4?.6:a.r<1?.3:0),0),score=n?Math.max(0,Math.round(100*(pts-.25*ex.length)/n)):0;
+ return {o:o.map(a=>({...a,k:a.r===0?'ok':a.r<=.4?'tono':a.r<1?'cerca':'no'})),ex,score}}
+// entre las opciones que devuelve el reconocedor, la primera manda; otra solo suma si es claramente mejor
+function grade(T,alts){let best=null;alts.slice(0,5).forEach((t,i)=>{for(const each of [0,1,2]){if(each&&!/\d{2}/.test(t))continue;const a=align(T,heard(each===1?digits(t,1):each?digits(t).replace(/三十分/g,'半'):t));a.text=t;a.i=i;a.score=Math.max(0,a.score-(i?8:0));if(!best||a.score>best.score)best=a}});return best}
+const TT={1:'1.º: alto y parejo, como sosteniendo una nota',2:'2.º: sube, como al preguntar «¿sí?»',3:'3.º: bajo y grave',4:'4.º: cae de golpe, como una orden seca',5:'neutro: corto y suave'};
+const INI={zh:'curvá la punta de la lengua hacia atrás, sin soplar aire',ch:'curvá la punta de la lengua hacia atrás y soltá aire',sh:'curvá la punta de la lengua hacia atrás, como «sh» más oscura',r:'curvá la lengua hacia atrás y hacé vibrar la voz; no es la «r» de «pero»',z:'punta de la lengua contra los dientes, como «ds», sin aire',c:'es «ts» con un soplido de aire',s:'una «s» común, con la punta de la lengua adelante',j:'lengua plana y labios estirados, como una «ch» suave sin aire',q:'como la «ch» de «chico», con labios estirados y aire',x:'entre «s» y «sh», con labios estirados',p:'soltá un golpe de aire: poné la mano delante de la boca y sentilo',t:'soltá un golpe de aire: poné la mano delante de la boca y sentilo',k:'soltá un golpe de aire: poné la mano delante de la boca y sentilo',b:'es como «p» en español, sin soplar aire',d:'es como «t» en español, sin soplar aire',g:'es como «k» en español, sin soplar aire',h:'es una «j» suave',l:'como la «l» en español',n:'como la «n» en español',f:'como la «f» en español',m:'como la «m» en español',y:'casi como la «i» de «hielo»',w:'como la «u» de «hueso»'};
+function tip(a,r){const say=`<b class="pin">${a.p}</b>`;if(r.k==='tono')return `El sonido se entendió, pero con otro tono: parecía <b class="pin">${r.h.p}</b>. ${say} lleva el tono ${TT[a.t]}.`;
+ const [i,f]=parts(a.b);if(r.k==='no'||!r.h)return `No se entendió. Escuchá ${say} y decila sola, más despacio.${INI[i]?` Para la <b>${i}</b>: ${INI[i]}.`:''}`;
+ const [i2,f2]=parts(r.h.b),o=[`Se entendió <b class="pin">${r.h.p}</b> en lugar de ${say}.`];if(i!==i2&&INI[i])o.push(`Para la <b>${i}</b>: ${INI[i]}.`);
+ if(f!==f2){if(f.endsWith('ng')&&!f2.endsWith('ng'))o.push('Termina en <b>-ng</b>: dejá la lengua atrás y el aire por la nariz, como en «tango» sin decir la «g».');else if(/n$/.test(f)&&f2.endsWith('ng'))o.push('Termina en <b>-n</b>: la punta de la lengua toca detrás de los dientes.');else if(f[0]==='ü'&&f2[0]!=='ü')o.push('La vocal es <b>ü</b>: decí «i» y, sin mover la lengua, redondeá los labios.');else if(f==='e')o.push('La <b>e</b> suena entre «e» y «o», con los labios sin redondear.');else if(f==='i'&&/^(zh|ch|sh|r|z|c|s)$/.test(i))o.push('Esa <b>i</b> no suena como «i»: alargá la consonante con voz.');else if(/^[iü]?an$/.test(f)&&f!=='an')o.push('Suena parecido a «ien», no a «ian».');else o.push('Fijate en la vocal: escuchala y repetila.')}
+ return o.join(' ')}
+return{split,target,heard,align,grade,tip,TT,digits,isH}})();
+(()=>{'use strict';
+const H=window.HZ;if(!H)return;const D=H.D,$=id=>document.getElementById(id),esc=H.esc,box=$('refBody'),PK='hsk30.study.packs.v1',SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const pk=()=>{const p=H.get(PK,{});return p&&typeof p==='object'&&!Array.isArray(p)?p:{}};
+const zhj=t=>t.map(a=>a[0]).join(''),nH=t=>[...zhj(t)].filter(VOZ.isH).length;
+let S=null,rec=null,timer=0;
+const KIND=[['w','Palabras'],['f','Frases'],['l','Largas'],['x','Libre']];
+function pool(k,l){let a=[];if(k==='w')a=window.hanziWords().filter(w=>+w.level===l&&w.pinyin&&/^[\u3400-\u9fff]+$/.test(w.hanzi)&&w.hanzi.length>1).map(w=>({t:[[w.hanzi,w.pinyin]],es:w.meaning||''}));
+ else{const seen=new Set();for(const d of D.d)if(d.lv===l)for(const x of d.l){const n=nH(x[1]),s=zhj(x[1]);if(seen.has(s)||/[A-Za-z0-9…]/.test(s))continue;if(k==='f'?n>=3&&n<=7:n>=8&&n<=16){seen.add(s);a.push({t:x[1],es:x[2]})}}}
+ a=a.filter(x=>{const T=VOZ.target(x.t);return T.length&&!T.bad});for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function open(k,l){stop();S={k,l,q:k==='x'?[]:pool(k,l),i:0,res:null,back:null};H.put('hsk30.ui.speak',[k,l]);draw()}
+const cur=()=>S.one||S.q[S.i];
+const done=()=>{const d=pk().speak;return d&&typeof d==='object'?d:{}};
+function save(txt,sc){const p=pk(),d=done();d[txt]=Math.max(+d[txt]||0,sc);const ks=Object.keys(d);if(ks.length>1500)delete d[ks[0]];p.speak=d;H.put(PK,p)}
+function head(){return `<h2 class="section-title">Pronunciación</h2><p class="section-sub">Hablá y fijate qué se entendió, sílaba por sílaba.</p><div class="seg">${KIND.map(a=>`<button type="button" data-vk="${a[0]}" class="${a[0]===S.k?'on':''}">${a[1]}</button>`).join('')}</div>${S.k==='x'?'':`<div class="chipsel">${[1,2,3].map(l=>`<button type="button" data-vl="${l}" class="${l===S.l?'on':''}">HSK ${l}</button>`).join('')}</div>`}`}
+const btns=()=>`<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" id="vzGo" data-vz="go">🎙 Hablar</button>${S.k==='x'&&!S.one?'':'<button type="button" class="btn secondary" data-vz="say">🔊 Escuchar</button><button type="button" class="btn secondary" data-vz="slow">🐢 Despacio</button>'}</div><p id="vzMsg" aria-live="polite"></p><div id="vzHelp"></div><div id="vzOut"></div>`;
+const note=`<details class="nwbox"><summary>Qué mide y qué no</summary><p class="small">Usa el reconocimiento de voz del navegador: si él te entiende, es buena señal de que una persona también. Pero a veces adivina por el contexto, y en frases conocidas puede perdonarte un tono. Por eso está «Revisar tonos», que mide tu voz aparte.</p><p class="small">Es una guía, no un profesor. El puntaje dice cuánto se entendió, no si tenés acento.</p><p class="small">Para reconocerte, el navegador puede mandar tu voz a su servidor (en Chrome, Google). «Revisar tonos» se calcula en tu celular.</p></details>`;
+function draw(){const x=cur();if(S.k==='x'&&!S.one){box.innerHTML=head()+`<p>Decí lo que quieras en chino y mirá qué se entendió. También podés escribir una frase y practicarla.</p>${btns()}<div style="display:flex;gap:8px;margin-top:14px"><input class="answer-input" id="vzIn" lang="zh-CN" placeholder="我想喝咖啡" aria-label="Tu frase en chino" style="flex:1;min-width:0"><button type="button" class="btn secondary" data-vz="own">Practicar</button></div>${note}`;support();return}
+ if(!x){box.innerHTML=head()+'<p>No hay más por acá.</p>';return}
+ const b=+done()[zhj(x.t)]||0;box.innerHTML=(S.one?'<button class="back" type="button" data-vz="up">← Volver</button><h2 class="section-title">Pronunciación</h2>':head())+`<div class="card" style="text-align:center;margin:10px 0"><div class="stText py" style="font-size:${nH(x.t)<5?30:22}px">${H.line(x.t)}</div><p class="muted" style="margin:6px 0 0">${esc(x.es||'')}</p>${b?`<p class="muted small" style="margin:4px 0 0">Tu mejor marca: ${b}</p>`:''}</div>${btns()}${S.one?'':`<button type="button" class="btn secondary" data-vz="next" style="margin:12px 0">Siguiente →</button>`}${note}`;support()}
+function support(){if(SR)return;$('vzGo').disabled=true;$('vzMsg').textContent='Este navegador no reconoce voz. Abrí la página en Chrome.'+(cur()?' Igual podés revisar los tonos.':'');if(cur())$('vzOut').innerHTML=toneBtn()}
+function stop(){clearTimeout(timer);if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}if(H.RX.on()&&S&&S.rx){S.rx=0;H.RX.stop()}}
+const COL={ok:'var(--green)',tono:'var(--yellow)',cerca:'#ffb27a',no:'var(--red)'},TXT={ok:'✓',tono:'tono',cerca:'sonido',no:'✗'};
+const chip=(a,k,txt,d)=>`<button type="button" class="vzs" ${d} style="border-color:${COL[k]};color:${COL[k]}"><span class="pin">${esc(a.p)}</span><b class="zh">${esc(a.c)}</b><i>${txt}</i></button>`;
+const toneBtn=()=>VOZ.target(cur().t).length<=16?'<div class="actions" style="margin-top:12px"><button type="button" class="btn secondary" id="vzTn" data-vz="tone">🎵 Revisar tonos</button></div><p class="small" id="vzTm" aria-live="polite"></p><div id="vzTh"></div><div id="vzTo"></div>':'';
+async function go(){if(rec){clearTimeout(timer);$('vzMsg').textContent='Analizando…';try{rec.stop()}catch(e){}return}
+ if(H.RX.on())return;window.speechSynthesis?.cancel();$('vzHelp').innerHTML='';$('vzOut').innerHTML='';$('vzMsg').textContent='Preparando…';try{await CD.load()}catch(e){$('vzMsg').textContent='No pude abrir el diccionario en este navegador.';return}
+ if(rec||!$('vzGo'))return;const r=new SR(),me=S,it=cur();rec=r;r.lang='zh-CN';r.interimResults=true;r.continuous=false;r.maxAlternatives=5;let fin=null,tmp='',err='';
+ r.onstart=()=>{if(rec===r&&$('vzMsg'))$('vzMsg').textContent='Te escucho… Hablá ahora.'};
+ r.onresult=e=>{const parts=[...e.results],last=parts[parts.length-1];tmp=parts.map(a=>a[0].transcript).reduce((p,c)=>c.startsWith(p)?c:p+c,'');if(last.isFinal){const alt=[...last].map(a=>a.transcript);fin=parts.length>1?[tmp,...alt]:alt}if(rec===r&&$('vzMsg'))$('vzMsg').textContent='Te escucho… '+tmp};
+ r.onerror=e=>{err=e.error||'error'};
+ r.onend=()=>{if(rec!==r)return;rec=null;clearTimeout(timer);if(S!==me||cur()!==it||!$('vzGo'))return;$('vzGo').textContent='🎙 Hablar';const a=(fin||[tmp]).filter(t=>[...t].some(c=>VOZ.isH(c)||/\d/.test(c)));if(a.length){show(a);return}
+  if(err==='not-allowed'||err==='audio-capture'){$('vzMsg').textContent='';window.hzMicHelp($('vzHelp'),{name:err==='audio-capture'?'NotFoundError':'NotAllowedError'},go);return}
+  $('vzMsg').textContent=err==='network'?'El reconocimiento necesita internet. Revisá la conexión.':err==='language-not-supported'||err==='service-not-allowed'?'Este navegador no reconoce chino. Probá con Chrome.':'No te escuché bien, así que no te pongo nota. Acercate al micrófono y probá de nuevo.';if(it)$('vzOut').innerHTML=toneBtn()};
+ try{r.start();$('vzGo').textContent='■ Terminar';timer=setTimeout(()=>{if(rec===r)try{r.stop()}catch(e){}},15000)}catch(e){rec=null;$('vzMsg').textContent='No pude empezar. Probá de nuevo.'}}
+function show(alts){const it=cur();$('vzMsg').textContent='';if(!it){const t=VOZ.digits(alts[0]);$('vzOut').innerHTML=`<div class="card"><p class="muted small">Se entendió:</p><div class="stText py" style="font-size:22px">${H.line(CD.tokens(t))}</div><p class="small">Si no es lo que quisiste decir, escribí tu frase abajo y practicala para ver qué sílaba falla.</p><button type="button" class="mini" data-vz="says" data-t="${esc(t)}">🔊 Escuchar</button></div>`;return}
+ const T=VOZ.target(it.t),g=VOZ.grade(T,alts);S.res={T,g};const n=g.score,lab=n>=90?'Se entiende bien':n>=70?'Se entiende casi todo':n>=40?'Cuesta entenderte':'No se entendió';if(!g.o.some(a=>a.k!=='no')){$('vzOut').innerHTML=`<div class="card"><p><b>No coincide con la frase.</b></p><p class="small">Se entendió: <span class="zh">${esc(alts[0])}</span>. Escuchala despacio y repetila.</p></div>`+toneBtn();return}
+ save(zhj(it.t),n);const bad=g.o.map((a,i)=>[a,i]).filter(a=>a[0].k!=='ok');
+ $('vzOut').innerHTML=`<div class="card"><p style="font-size:20px;margin:0"><b>${n}</b> <span class="muted">/ 100</span> · ${lab}</p><div class="vzr">${T.map((a,i)=>chip(a,g.o[i].k,TXT[g.o[i].k],`data-vs="${i}"`)).join('')}</div><p class="small muted">Se entendió: <span class="zh">${esc(g.text)}</span>${g.i?` · Dudó: primero oyó <span class="zh">${esc(alts[0])}</span>`:''}</p>${bad.length?`<div>${bad.slice(0,3).map(([r,i])=>`<div class="vzt"><p><b class="zh">${esc(T[i].c)}</b> ${VOZ.tip(T[i],r)}</p><button type="button" class="mini" data-vz="says" data-t="${esc(it.t[T[i].w][0])}">🔊 ${esc(it.t[T[i].w][0])}</button>${it.t.filter(a=>a[1]).length>1?`<button type="button" class="mini" data-vw="${T[i].w}">Practicar esta palabra</button>`:''}</div>`).join('')}${bad.length>3?'<p class="muted small">Hay más, pero arreglá primero estas tres.</p>':''}</div>`:'<p class="small">Todo se entendió. Si querés afinar, revisá los tonos.</p>'}</div>`+toneBtn()}
+async function tone(){const R=H.RX;if(R.on()){R.stop();return}if(rec)return;window.speechSynthesis?.cancel();$('vzTh').innerHTML='';$('vzTo').innerHTML='';const me=S,it=cur();
+ try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('api');await R.start(b=>{if($('vzTn'))$('vzTn').textContent='🎵 Revisar tonos';const live=S.rx;S.rx=0;if(live&&S===me&&cur()===it&&$('vzTm'))toneRun(b,it)},()=>{});S.rx=1;if(S!==me||cur()!==it||!$('vzTn')){stop();return}$('vzTn').textContent='■ Terminar';$('vzTm').textContent='Decí lo mismo otra vez, de corrido, y tocá «Terminar».'}catch(e){if($('vzTh'))window.hzMicHelp($('vzTh'),e,tone)}}
+async function toneRun(blob,it){const m=t=>{const e=$('vzTm');if(e)e.textContent=t};m('Analizando…');await new Promise(r=>setTimeout(r,30));let ab;try{const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();ab=await ac.decodeAudioData(await blob.arrayBuffer());ac.close?.()}catch(e){m('No pude leer ese audio.');return}
+ if(cur()!==it||!$('vzTo'))return;if(ab.duration>15){m('Duró mucho. Decí solo la frase y tocá «Terminar».');return}
+ const T=VOZ.target(it.t),sp=TONE.sandhi(T.map(a=>a.t)),j=TONE.judge(TONE.track(ab.getChannelData(0).slice(),ab.sampleRate),sp);if(!j||j.filter(a=>a.v==='nada').length>T.length/2){m('No te escuché bien, así que no te pongo nota. Buscá un lugar silencioso y probá de nuevo.');return}
+ const K={ok:'ok',neutro:'ok',casi:'tono',mal:'no',nada:'tono'},X={ok:'✓',neutro:'neutro',casi:'dudoso',mal:'revisar',nada:'no se oye'};m('');
+ const bad=j.map((a,i)=>[a,i]).filter(a=>a[0].v==='mal');
+ $('vzTo').innerHTML=`<div class="card"><p style="margin:0"><b>Tus tonos</b></p><div class="vzr">${T.map((a,i)=>chip(a,K[j[i].v],X[j[i].v],`data-vt="${i}"`)).join('')}</div>${bad.length?bad.slice(0,3).map(([a,i])=>`<p class="small"><b class="zh">${esc(T[i].c)}</b> va en tono ${VOZ.TT[sp[i]]}. El tuyo se parece más al ${a.best}.º.</p>`).join(''):`<p class="small">${j.some(a=>a.v==='casi')?'No veo errores claros. En las dudosas, escuchá y compará.':'La melodía coincide con el modelo.'}</p>`}${sp.some((t,i)=>t!==T[i].t)?'<p class="muted small">Dos terceros tonos seguidos: el primero se dice como segundo.</p>':''}<p class="muted small">Es una medición aproximada: cuanto más larga la frase, menos segura.</p></div>`}
+function slow(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.5;const v=speechSynthesis.getVoices().find(v=>/^zh[-_]CN/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+const quiet=()=>{if(rec){stop();if($('vzGo'))$('vzGo').textContent='🎙 Hablar';if($('vzMsg'))$('vzMsg').textContent=''}};
+box.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b||!S)return;const x=b.dataset;
+ if(x.vk){open(x.vk,S.l);return}if(x.vl){open(S.k,+x.vl);return}
+ if(x.vw!==undefined){stop();const a=cur().t[+x.vw];S.up=S.one||null;S.one={t:[a],es:H.mean(a[0])};draw();window.scrollTo(0,0);return}
+ if(x.vs!==undefined&&S.res){quiet();const a=S.res.T[+x.vs];H.say(cur().t[a.w][0]);return}
+ if(x.vt!==undefined){H.say(cur().t[VOZ.target(cur().t)[+x.vt].w][0]);return}
+ if(!x.vz)return;const v=x.vz;
+ if(v==='go')go();else if(v==='tone')tone();else if(v==='says'){quiet();H.say(x.t)}
+ else if(v==='say'||v==='slow'){quiet();v==='say'?H.say(zhj(cur().t)):slow(zhj(cur().t))}
+ else if(v==='next'){stop();S.i=(S.i+1)%S.q.length;S.res=null;draw()}
+ else if(v==='up'){stop();S.one=S.up;S.up=null;S.res=null;draw()}
+ else if(v==='own'){const t=$('vzIn').value.trim().slice(0,40);if(![...t].some(VOZ.isH)){$('vzMsg').textContent='Escribí la frase en caracteres chinos.';return}try{await CD.load()}catch(e){$('vzMsg').textContent='No pude abrir el diccionario en este navegador.';return}if(!$('vzIn'))return;const k=CD.tokens(VOZ.digits(t)).map(a=>a[1]===undefined?[a[0]]:a),T=VOZ.target(k);if(!T.length||T.bad){$('vzMsg').textContent='No pude leer «'+(T.bad||t)+'». Probá con otra frase.';return}stop();S.one={t:k,es:''};S.up=null;draw()}});
+document.addEventListener('click',e=>{if(S&&e.target.closest('#tabs button,.back[type=button]:not([data-vz])')){stop()}},true);
+H.refs=H.refs||{};H.refs.speak=()=>{const u=H.get('hsk30.ui.speak',['w',1]);open(KIND.some(k=>k[0]===u?.[0])?u[0]:'w',[1,2,3].includes(+u?.[1])?+u[1]:1);H.leave=stop};
 })();
 </script>
 <script>/* ---------- textos de la calle, packs de palabras (muebles y HSK 4) y familias ---------- */
@@ -7173,7 +7295,7 @@ const ST=[
 ['a7','Afinar el oído','Tonos de a dos y dictado.',[ear('Tonos de dos sílabas','t2','1'),ear('Dictado de palabras','d1','1'),E('Precios','R','num','pr')]],
 ['a8','Leer y trazar caracteres','Reconocer primero, escribir después.',[E('Reconocer HSK 1','T','recognition',{charLevel:'1'}),E('Trazos y radicales','T','writing',{stLevel:'1'})]],
 ['a9','Diálogos cortitos','Uno por día, en voz alta.',[E('Ver los cortitos','B','d',1,'Cortitos para empezar'),E('Saludos y presentaciones','D','d1'),E('Hablar de la familia','D','d12')]],
-['a13','Contestar sin pensar','Primero eligiendo, después contra reloj.',[E('¿Qué contestás?','R','choice'),E('Respuesta rápida','R','quick')]],
+['a13','Contestar sin pensar','Primero eligiendo, después contra reloj.',[E('¿Qué contestás?','R','choice'),E('Respuesta rápida','R','quick'),E('Pronunciación','R','speak')]],
 ['a14','Carteles y mensajes','Lo que vas a leer en la calle y en el celular.',[E('Chino de la calle','R','calle')]],
 ['a10','Los 15 cuentos de HSK 1','Primero «Solo audio», después el texto.',[E('Ver los cuentos','B','s',1)]],
 ['a11','Repetir en voz alta','Escuchar, repetir, comparar.',[E('Repetir frases','T','produce',{prLevel:'1'})]],
@@ -7191,7 +7313,7 @@ const ST=[
 ['b9','Contar un cuento con tus palabras','Al final de cada cuento está «Contalo con tus palabras».',[E('El abuelo compra por internet','S','n2-2')]],
 ['b10','Tu primer clásico','Salir del temario sin miedo.',[E('La liebre y la tortuga','S','w1-1'),E('La cigarra y la hormiga','S','w3-1')]],
 ['b12','La novela, capítulos 4 a 6','Seguí el misterio.',[E('Capítulo 4','S','h1-4'),E('Capítulo 5','S','h1-5'),E('Capítulo 6','S','h1-6')]],
-['b13','Situaciones con final abierto','Buscá todos los finales de cada una.',[E('¿Qué contestás?','R','choice'),E('Respuesta rápida','R','quick')]],
+['b13','Situaciones con final abierto','Buscá todos los finales de cada una.',[E('¿Qué contestás?','R','choice'),E('Respuesta rápida','R','quick'),E('Pronunciación','R','speak')]],
 ['b11','Simulacro HSK 2','Ya incluye escritura.',[E('Ir al simulacro','M',2)]]]},
 {t:'HSK 3',d:'Terminé HSK 2',goal:'Pasás de etapa con 85 % o más en dos simulacros HSK 3, y si podés contar un cuento durante dos minutos.',s:[
 ['c1','Rutina HSK 3','El salto más grande: casi 500 palabras nuevas.',[hoy('3'),srs('Tarjetas HSK 1–3','3','10')]],
