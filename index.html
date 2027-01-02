@@ -2313,7 +2313,7 @@ SOFTWARE.
 <script>
 (() => {
 'use strict';
-const APP_VERSION = '1.34.1';window.hzVer=APP_VERSION;
+const APP_VERSION = '1.34.2';window.hzVer=APP_VERSION;
 const DATA_VERSION = 'hsk30-2025-local-r3';
 const PROGRESS_KEY = 'hsk30.study.progress.v1';
 const DATA_KEY = 'hsk30.study.dataset.v1';
@@ -7617,10 +7617,11 @@ function arma(ac,t0){const out=ac.createGain(),cp=ac.createDynamicsCompressor();
  const hz=m=>440*2**((m-69)/12),osc=(f,t,d,v,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02)};
  const gong=(t,d,v)=>{for(const [r,a,k] of [[1,1,1],[1.48,.6,.8],[2.09,.5,.6],[2.56,.35,.5],[3.41,.25,.35],[4.2,.18,.25]])osc(98*r,t,d*k,v*a,'sine')};
  const nota=(m,t,d,v)=>{osc(hz(m),t,d,v,'triangle');osc(hz(m)*2,t,d*.5,v*.3,'sine');osc(hz(m)*3,t,d*.25,v*.12,'sine')};
- /* la frase, en cuartas paralelas; s = duración de la semicorchea */
- const F=[[9,1],[9,1],[9,1],[9,1],[7,2],[7,2],[4,2],[4,2],[7,4]],frase=(t,s,oct,v,bajo)=>{let x=t;for(const [n,l] of F){const d=Math.max(.16,l*s*1.25);nota(oct+n,x,d,v);nota(oct+n-5,x,d,v*.6);if(bajo&&l>1)nota(oct+n-24,x,d*1.3,v*.55);x+=l*s}return x};
- gong(t0,1.5,.34);let t=t0+.55;t=frase(t,.125,72,.3,0)+.2;t=frase(t,.125,72,.3,1)+.2;t=frase(t,.1,84,.2,1)+.15;t=frase(t,.125,72,.32,1);
- for(const m of [48,60,67,72,79,84])nota(m,t,10-(t-t0),.16);gong(t,Math.max(.5,10-(t-t0)),.16);return {fin:t-t0,dura:10}}
+ /* pregunta y respuesta, en cuartas paralelas, a 80 por minuto: la primera queda en el aire, la segunda baja y descansa */
+ const s=.1875,A=[[9,1],[9,1],[9,1],[9,1],[7,2],[7,2],[4,2],[4,2],[7,4]],B=[[9,1],[9,1],[9,1],[9,1],[7,2],[7,2],[4,4]];
+ const frase=(t,F,fin)=>{let x=t;F.forEach(([n,l],i)=>{const u=i===F.length-1,d=u?fin:Math.max(.24,l*s*1.3);nota(72+n,x,d,.3);nota(67+n,x,d,.18);x+=l*s});return x};
+ gong(t0,1.8,.3);const a=t0+.7,b=a+16*s+s;frase(a,A,1.3);for(const [x,m] of [[0,57],[4,55],[8,52],[12,47]])nota(m,a+x*s,1,.2);
+ frase(b,B,3.6);for(const [x,m] of [[0,57],[4,47]])nota(m,b+x*s,.9,.2);const f=b+8*s;for(const m of [40,52,59,64])nota(m,f,3.6,.17);gong(f,2.6,.1);return {respuesta:b-t0,reposo:f-t0,dura:10}}
 if(H)H.sorpresa=arma;
 const prueba=q.get('sorpresa')==='prueba';if(!q.has('sorpresa'))return;let ya=false;try{if(!prueba&&localStorage.getItem(KEY))return}catch(e){}
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let ac;try{ac=new AC()}catch(e){return}
