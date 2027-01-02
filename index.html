@@ -2313,7 +2313,7 @@ SOFTWARE.
 <script>
 (() => {
 'use strict';
-const APP_VERSION = '1.34.0';window.hzVer=APP_VERSION;
+const APP_VERSION = '1.34.1';window.hzVer=APP_VERSION;
 const DATA_VERSION = 'hsk30-2025-local-r3';
 const PROGRESS_KEY = 'hsk30.study.progress.v1';
 const DATA_KEY = 'hsk30.study.dataset.v1';
@@ -7606,6 +7606,28 @@ for(const i of ['exportBtn','exportBtn2'])document.getElementById(i)?.addEventLi
 copia();document.addEventListener('visibilitychange',()=>{if(!document.hidden)copia()});
 // pide que el navegador no borre los datos si falta espacio (Chrome lo resuelve sin preguntar)
 if(web&&window.chrome&&P.seen()>=20)navigator.storage?.persisted?.().then(y=>y||navigator.storage.persist()).catch(()=>{});
+})();
+</script>
+<script>/* ---------- sorpresa: una melodía de 10 segundos, una sola vez, solo con el link ?sorpresa ---------- */
+(()=>{'use strict';
+const KEY='hanzi.sorpresa',q=new URLSearchParams(location.search),H=window.HZ;
+/* arma todo en un contexto de audio; devuelve cuánto dura */
+function arma(ac,t0){const out=ac.createGain(),cp=ac.createDynamicsCompressor();cp.threshold.value=-14;cp.ratio.value=6;out.connect(cp);cp.connect(ac.destination);
+ out.gain.setValueAtTime(.3,t0);out.gain.linearRampToValueAtTime(.6,t0+2.6);out.gain.setValueAtTime(.6,t0+9.2);out.gain.linearRampToValueAtTime(0,t0+10);
+ const hz=m=>440*2**((m-69)/12),osc=(f,t,d,v,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.02)};
+ const gong=(t,d,v)=>{for(const [r,a,k] of [[1,1,1],[1.48,.6,.8],[2.09,.5,.6],[2.56,.35,.5],[3.41,.25,.35],[4.2,.18,.25]])osc(98*r,t,d*k,v*a,'sine')};
+ const nota=(m,t,d,v)=>{osc(hz(m),t,d,v,'triangle');osc(hz(m)*2,t,d*.5,v*.3,'sine');osc(hz(m)*3,t,d*.25,v*.12,'sine')};
+ /* la frase, en cuartas paralelas; s = duración de la semicorchea */
+ const F=[[9,1],[9,1],[9,1],[9,1],[7,2],[7,2],[4,2],[4,2],[7,4]],frase=(t,s,oct,v,bajo)=>{let x=t;for(const [n,l] of F){const d=Math.max(.16,l*s*1.25);nota(oct+n,x,d,v);nota(oct+n-5,x,d,v*.6);if(bajo&&l>1)nota(oct+n-24,x,d*1.3,v*.55);x+=l*s}return x};
+ gong(t0,1.5,.34);let t=t0+.55;t=frase(t,.125,72,.3,0)+.2;t=frase(t,.125,72,.3,1)+.2;t=frase(t,.1,84,.2,1)+.15;t=frase(t,.125,72,.32,1);
+ for(const m of [48,60,67,72,79,84])nota(m,t,10-(t-t0),.16);gong(t,Math.max(.5,10-(t-t0)),.16);return {fin:t-t0,dura:10}}
+if(H)H.sorpresa=arma;
+const prueba=q.get('sorpresa')==='prueba';if(!q.has('sorpresa'))return;let ya=false;try{if(!prueba&&localStorage.getItem(KEY))return}catch(e){}
+const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;let ac;try{ac=new AC()}catch(e){return}
+const EV=['pointerup','touchend','click','keydown'];
+function suena(){if(ya||ac.state!=='running')return;ya=true;EV.forEach(e=>removeEventListener(e,toca,true));try{if(!prueba)localStorage.setItem(KEY,'1')}catch(e){}arma(ac,ac.currentTime+.05);setTimeout(()=>ac.close().catch(()=>{}),11000);if(!prueba)try{history.replaceState(history.state,'',location.pathname+location.hash)}catch(e){}}
+function toca(){if(!ya)ac.resume().then(suena).catch(()=>{})}
+EV.forEach(e=>addEventListener(e,toca,true));if(ac.state==='running')suena();else ac.resume().then(suena).catch(()=>{});
 })();
 </script>
 <script>/* ---------- textos de la calle, packs de palabras (muebles y HSK 4) y familias ---------- */
